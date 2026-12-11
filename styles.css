@@ -1,14 +1,16 @@
 /* ---------- Tokens ---------- */
 :root {
-  --paper: #F7F8FB;      /* blanc froid de galerie */
-  --wall: #E9ECF3;       /* mur gris-bleu */
-  --ink: #1A1C3A;        /* encre bleu nuit */
-  --ink-soft: #4A4D6B;
-  --ultra: #2B3BE0;      /* outremer, seule couleur forte */
-  --ultra-deep: #1E2BB0;
-  --lilac: #E2DFF7;
-  --rose: #F49AAE;
-  --line: #CDD2DE;
+  --paper: #FBF9FF;      /* blanc à peine lilas */
+  --wall: #EFE8FF;       /* mur lilas */
+  --ink: #22113F;        /* encre prune */
+  --ink-soft: #5A4B78;
+  --ultra: #6A2EE8;      /* violet, couleur principale */
+  --ultra-deep: #4E1BC2;
+  --plum: #2A1457;       /* violet très sombre */
+  --lilac: #E4D8FF;
+  --rose: #FF6FA8;
+  --sun: #FFC94D;        /* jaune des crochets et des pastilles */
+  --line: #D9CCF2;
 
   --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
   --body: "Instrument Sans", system-ui, sans-serif;
@@ -667,3 +669,253 @@ a { color: inherit; }
   box-shadow: 0 10px 20px -16px rgba(26, 28, 58, .5);
 }
 @media (max-width: 640px) { .work-cartel { width: 94%; } }
+
+/* =========================================================
+   Version violette : en-tête + accueil sur un mur prune
+   ========================================================= */
+.site-header {
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  background: var(--plum);
+  color: #fff;
+}
+.site-header nav a { color: #fff; }
+.site-header nav a:hover { color: var(--sun); }
+.site-header nav .nav-cta { border-color: #fff; }
+.site-header nav .nav-cta:hover { background: var(--sun); border-color: var(--sun); color: var(--plum); }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+.logo img { display: block; width: 2.6rem; height: auto; }
+.site-header .logo { color: #fff; }
+.site-footer .logo img { width: 1.6rem; }
+
+.hero {
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+  color: #fff;
+  background-color: var(--plum);
+  background-image:
+    radial-gradient(60% 70% at 85% 30%, rgba(106, 46, 232, .55), transparent 70%),
+    radial-gradient(40% 50% at 10% 100%, rgba(255, 111, 168, .25), transparent 70%),
+    url("images/motif-cadres.svg");
+  background-size: auto, auto, 260px;
+}
+.hero h1 {
+  font-size: clamp(3rem, 8.4vw, 7rem);
+  max-width: 11ch;
+  color: #fff;
+}
+.hero-lead { color: var(--lilac); }
+
+.hero .btn-primary { background: var(--sun); border-color: var(--sun); color: var(--plum); }
+.hero .btn-primary:hover { background: #fff; border-color: #fff; }
+.hero .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .7); }
+.hero .btn-ghost:hover { background: #fff; color: var(--plum); }
+
+/* le mur lilas posé dans le bandeau prune */
+.wall {
+  background-color: var(--wall);
+  background-image: linear-gradient(var(--plum), var(--plum));
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+  border-radius: 6px;
+}
+.wall .frame::before { background: var(--plum); opacity: .6; }
+/* crochet jaune en haut de chaque fil */
+.frame-a::after, .frame-b::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.frame-a::after { top: -3.3rem; }
+.frame-b::after { top: -3.9rem; }
+
+/* ---------- Couleurs des sections ---------- */
+#realisations {
+  background-color: var(--wall);
+  background-image: url("images/motif-cadres-violet.svg");
+  background-size: 260px;
+}
+.section-head h2 { color: var(--plum); }
+
+.plan-featured {
+  background: var(--ultra);
+  border-color: var(--ultra);
+  box-shadow: 0 24px 40px -24px rgba(106, 46, 232, .8);
+}
+.plan-featured .plan-setup, .plan-featured li::before { color: var(--sun); }
+.plan-featured li::before { background: var(--sun); }
+.plan-featured .btn-primary { background: var(--sun); border-color: var(--sun); color: var(--plum); }
+.plan-featured .btn-primary:hover { background: #fff; border-color: #fff; }
+
+.steps li::before {
+  display: grid; place-items: center;
+  width: 3.25rem; height: 3.25rem; border-radius: 50%;
+  font-size: var(--step-2);
+  background: var(--ultra); color: #fff;
+  box-shadow: 4px 4px 0 var(--sun);
+}
+
+.contact {
+  background-color: var(--ultra);
+  background-image:
+    radial-gradient(50% 60% at 100% 0%, rgba(255, 111, 168, .35), transparent 70%),
+    url("images/motif-cadres.svg");
+  background-size: auto, 260px;
+}
+.contact .btn-primary { background: var(--sun); border-color: var(--sun); color: var(--plum); }
+
+@media (max-width: 960px) {
+  .hero { padding-inline: var(--gutter); }
+}
+
+.audience h3 { color: var(--ultra); }
+.audience li { display: flex; gap: 0.7rem; align-items: baseline; }
+.audience li::before {
+  content: ""; flex: none;
+  width: 0.55rem; height: 0.55rem; border-radius: 50%;
+  background: var(--sun); box-shadow: 0 0 0 2px var(--ultra);
+}
+.faq summary::after { color: var(--ultra); }
+
+/* =========================================================
+   Esprit galerie d'art
+   ========================================================= */
+:root {
+  --serif: "Fraunces", Georgia, serif;
+  --frame-dark: #1B1226;
+  --gold: linear-gradient(135deg, #F7DC8A, #C98F2C 30%, #F9E39C 55%, #A86E17);
+}
+
+/* Titres façon catalogue d'exposition */
+.hero h1, .section-head h2, .contact h2, .legal h1,
+.audience h3, .plan h3, .steps h3, .work-cartel h3 {
+  font-family: var(--serif);
+  font-stretch: normal;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+.hero h1 { font-weight: 600; line-height: 1; max-width: 12ch; }
+.section-head h2, .contact h2 { font-weight: 600; }
+.audience h3, .plan h3, .steps h3, .work-cartel h3 { font-weight: 600; }
+#tarifs .section-head h2 { font-family: var(--serif); font-weight: 700; }
+
+.logo { font-family: var(--serif); font-style: italic; font-weight: 600; font-stretch: normal; letter-spacing: 0; }
+
+/* ---------- La salle d'exposition de l'accueil ---------- */
+.wall {
+  border-radius: 6px 6px 0 0;
+  margin-bottom: 2.4rem;
+  background:
+    /* rail d'accrochage */
+    linear-gradient(var(--plum), var(--plum)) 0 1.25rem / 100% 3px no-repeat,
+    /* halos des spots au-dessus de chaque œuvre */
+    radial-gradient(ellipse 26% 42% at 28% 28%, rgba(255, 255, 255, .95), transparent 72%),
+    radial-gradient(ellipse 22% 38% at 75% 32%, rgba(255, 255, 255, .95), transparent 72%),
+    radial-gradient(ellipse 22% 32% at 55% 75%, rgba(255, 255, 255, .8), transparent 72%),
+    linear-gradient(180deg, #E6DAFF, var(--wall) 60%, #E2D4FF);
+}
+/* parquet et plinthe sous le mur */
+.wall::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  height: 2.4rem;
+  border-top: 6px solid #F4EEFF;
+  border-radius: 0 0 6px 6px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .25), transparent 60%),
+    repeating-linear-gradient(90deg, #C99A6B 0 46px, #B4865A 46px 48px, #D2A577 48px 94px, #B4865A 94px 96px);
+}
+
+/* de vrais cadres : baguette + passe-partout blanc */
+.wall .shot, .wall .mock {
+  padding: 9%;
+  background: #fff;
+  border: 7px solid var(--frame-dark);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), 0 22px 30px -18px rgba(27, 18, 38, .7);
+}
+.wall .mock { padding: 13%; }
+.wall .frame-a .shot {
+  border: 9px solid;
+  border-image: var(--gold) 1;
+}
+
+/* ---------- Réalisations accrochées comme des œuvres ---------- */
+#realisations .work-frame {
+  position: relative;
+  padding-top: 2.5rem;
+}
+/* spot fixé au rail, et son halo */
+#realisations .work-frame::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 50%;
+  width: 26px; height: 16px;
+  transform: translateX(-50%);
+  background: var(--frame-dark);
+  border-radius: 3px 3px 10px 10px;
+}
+#realisations .work-frame::after {
+  content: "";
+  position: absolute;
+  top: 1rem; left: 5%; right: 5%;
+  height: 75%;
+  background: radial-gradient(ellipse 55% 60% at 50% 0%, rgba(255, 255, 255, .9), transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+#realisations .work-frame .shot {
+  position: relative;
+  z-index: 1;
+  padding: 6%;
+  background: #fff;
+  border: 12px solid var(--frame-dark);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), 0 30px 40px -22px rgba(27, 18, 38, .6);
+}
+#realisations .work:first-child .work-frame .shot {
+  border: 14px solid;
+  border-image: var(--gold) 1;
+}
+.work-link:hover .shot { border-color: var(--frame-dark); }
+#realisations .work-link:hover .work-frame .shot { transform: translateY(-3px); transition: transform .2s; }
+.work-cartel { position: relative; z-index: 2; }
+#realisations .work-empty .work-frame { padding-top: 0; margin-top: 2.5rem; }
+#realisations .work-empty .work-frame::before,
+#realisations .work-empty .work-frame::after { display: none; }
+.hero h1 { font-size: clamp(2.6rem, 5.6vw, 5.25rem); max-width: 13ch; }
+.frame-c { top: 57%; }
+#realisations .work-frame::after {
+  top: 0.8rem; left: 15%; right: 15%; height: 60%;
+  background: radial-gradient(ellipse 50% 55% at 50% 0%, rgba(255, 255, 255, .75), transparent 80%);
+}
+.frame-c { top: 63%; left: 36%; width: 30%; }
+/* faisceau du spot : un cône de lumière qui descend vers l'œuvre */
+#realisations .work-frame::after {
+  top: 0.9rem; left: 50%; right: auto;
+  width: 110%; height: 70%;
+  transform: translateX(-50%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 85%);
+}
+@media (max-width: 640px) {
+  .wall { aspect-ratio: 5 / 5.8; }
+  .frame-c { top: 58%; width: 36%; left: 32%; }
+}
+
+/* Logo peinture : le nom est dans l'image */
+.site-header { padding-block: 0.5rem; }
+.site-header .logo img { width: clamp(9.5rem, 16vw, 12.5rem); height: auto; margin-block: -0.4rem; }
+.site-footer .logo img { width: 7.5rem; height: auto; }
+.site-footer .logo { vertical-align: middle; }
+.site-header .logo img { margin-block: 0; width: clamp(9rem, 16vw, 13rem); }
+.site-footer .logo img { width: 10rem; }
