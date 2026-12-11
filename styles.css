@@ -603,3 +603,41 @@ a { color: inherit; }
   .work-link { grid-template-columns: 1fr; }
   .contact { margin-left: var(--gutter); margin-right: var(--gutter); }
 }
+
+/* ---------- Liens de pied de page et note du formulaire ---------- */
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.form-note { font-size: var(--step--1); opacity: .9; }
+.form-note a { font-weight: 600; }
+
+/* ---------- Pages légales ---------- */
+.legal {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+}
+.legal h1 {
+  font-size: var(--step-4);
+  font-stretch: 80%;
+  font-weight: 800;
+}
+.legal-updated { margin-top: 0.75rem; color: var(--ink-soft); font-size: var(--step--1); }
+.legal h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: var(--step-2);
+  font-stretch: 85%;
+  scroll-margin-top: 1.5rem;
+}
+.legal p, .legal li { max-width: 68ch; }
+.legal p + p { margin-top: 0.75rem; }
+.legal ul { padding-left: 1.2rem; }
+.legal li + li { margin-top: 0.5rem; }
+.legal a { color: var(--ultra); }
+.legal-toc {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--wall);
+  border-radius: 4px;
+}
+.legal-toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+.legal-toc li { margin: 0.2rem 0; break-inside: avoid; }
+@media (max-width: 640px) { .legal-toc ol { columns: 1; } }
