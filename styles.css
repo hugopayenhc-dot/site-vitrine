@@ -318,7 +318,7 @@ a { color: inherit; }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: clamp(2rem, 5vw, 4rem);
   list-style: none;
   padding: 0;
@@ -641,3 +641,29 @@ a { color: inherit; }
 .legal-toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
 .legal-toc li { margin: 0.2rem 0; break-inside: avoid; }
 @media (max-width: 640px) { .legal-toc ol { columns: 1; } }
+
+/* ---------- Captures d'écran des réalisations ---------- */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
+  border: 6px solid var(--ink);
+  box-shadow: 0 14px 24px -14px rgba(26, 28, 58, .45);
+}
+.work-frame .shot { border-width: 10px; }
+.work-link:hover .shot { border-color: var(--ultra); }
+
+/* Galerie : capture en grand, cartel accroché dessous comme au musée */
+.gallery { align-items: start; }
+.work-link { grid-template-columns: 1fr; gap: 0; align-items: start; }
+.work-cartel {
+  position: relative;
+  width: 88%;
+  margin: -1.75rem 0 0 auto;
+  box-shadow: 0 10px 20px -16px rgba(26, 28, 58, .5);
+}
+@media (max-width: 640px) { .work-cartel { width: 94%; } }
