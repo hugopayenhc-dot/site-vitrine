@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cimaise · Portfolios en ligne pour étudiants et artistes</title>
+  <meta name="description" content="Je crée ton portfolio en ligne gratuitement. Tu paies seulement un petit abonnement pour l'hébergement et les mises à jour.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Cimaise</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a class="nav-cta" href="#contact">Me contacter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Ton travail mérite mieux qu’un lien Google&nbsp;Drive.</h1>
+        <p class="hero-lead">Je crée des portfolios en ligne pour les étudiants et les artistes. La création est gratuite&nbsp;: tu paies seulement un petit abonnement pour l’hébergement et les mises à jour.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Demander mon portfolio</a>
+          <a class="btn btn-ghost" href="https://celebrated-kitten-d00d9e.netlify.app/" target="_blank" rel="noopener">Voir un portfolio exemple</a>
+        </div>
+      </div>
+
+      <div class="wall" aria-hidden="true">
+        <div class="frame frame-a">
+          <div class="mock mock-photo">
+            <span class="mock-bar"></span>
+            <span class="mock-title"></span>
+            <span class="mock-grid"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="cartel">Portfolio photo<br><em>une page, 2026</em></span>
+        </div>
+        <div class="frame frame-b">
+          <div class="mock mock-illu">
+            <span class="mock-bar"></span>
+            <span class="mock-big"></span>
+            <span class="mock-lines"><i></i><i></i><i></i></span>
+          </div>
+          <span class="cartel">Illustratrice<br><em>galerie et contact</em></span>
+        </div>
+        <div class="frame frame-c">
+          <div class="mock mock-design">
+            <span class="mock-bar"></span>
+            <span class="mock-split"><i></i><i></i></span>
+            <span class="mock-lines"><i></i><i></i></span>
+          </div>
+          <span class="cartel">Étudiant en design<br><em>projets d’école</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réalisations -->
+    <section class="section" id="realisations" aria-labelledby="real-title">
+      <div class="section-head">
+        <h2 id="real-title">Sur la cimaise</h2>
+        <p>Les portfolios que j’ai créés, et un exemple à visiter. Clique pour voir les sites en vrai.</p>
+      </div>
+
+      <ul class="gallery">
+        <li class="work">
+          <a href="https://lesateliersdupont.fr/" class="work-link" target="_blank" rel="noopener">
+            <div class="work-frame">
+              <div class="mock mock-aziliz">
+                <span class="mock-bar"></span>
+                <span class="mock-big"></span>
+                <span class="mock-grid"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="work-cartel">
+              <h3>Aziliz</h3>
+              <p>Portfolio, 2026</p>
+              <p class="work-desc">Un site pour présenter son travail, avec galerie de projets et contact.</p>
+              <span class="work-visit">Visiter le site</span>
+            </div>
+          </a>
+        </li>
+        <li class="work">
+          <a href="https://celebrated-kitten-d00d9e.netlify.app/" class="work-link" target="_blank" rel="noopener">
+            <div class="work-frame">
+              <div class="mock mock-demo">
+                <span class="mock-bar"></span>
+                <span class="mock-title"></span>
+                <span class="mock-big"></span>
+                <span class="mock-grid"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="work-cartel">
+              <h3>Lou Marchand</h3>
+              <p>Portfolio exemple, illustratrice fictive</p>
+              <p class="work-desc">Le modèle que je propose aux artistes : œuvres en grand, dates d’expo, contact. Tout se modifie depuis l’espace admin.</p>
+              <span class="work-visit">Voir l’exemple</span>
+            </div>
+          </a>
+        </li>
+        <li class="work work-empty">
+          <a href="#contact" class="work-link">
+            <div class="work-frame">
+              <span class="empty-hook"></span>
+            </div>
+            <div class="work-cartel">
+              <h3>Ton portfolio</h3>
+              <p>Bientôt accroché ici</p>
+              <p class="work-desc">Ce mur a encore de la place. Écris-moi pour réserver la tienne.</p>
+              <span class="work-visit">Réserver ma place</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Pour qui -->
+    <section class="section audience" aria-labelledby="who-title">
+      <h2 id="who-title" class="visually-hidden">Pour qui</h2>
+      <div class="audience-col">
+        <h3>Tu es étudiant</h3>
+        <p>Tu cherches un stage, une alternance ou ta première mission. Un portfolio propre, avec ton nom en adresse, fait la différence face à un PDF envoyé par mail.</p>
+        <ul>
+          <li>Écoles d’art, de design, d’archi, de photo, de com</li>
+          <li>Tes projets d’école mis en valeur</li>
+          <li>Un lien simple à mettre sur ton CV et LinkedIn</li>
+        </ul>
+      </div>
+      <div class="audience-col">
+        <h3>Tu es artiste</h3>
+        <p>Peintre, illustratrice, photographe, musicien, tatoueuse… Instagram ne suffit pas pour montrer ton univers aux galeries, aux clients et aux organisateurs.</p>
+        <ul>
+          <li>Tes œuvres en grand, sans algorithme</li>
+          <li>Une page pour tes expos, tes dates ou ta boutique</li>
+          <li>Un contact direct pour les commandes</li>
+          <li>Tes nouvelles œuvres ajoutées par toi, en deux minutes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section class="section" id="tarifs" aria-labelledby="price-title">
+      <div class="section-head">
+        <h2 id="price-title">0&nbsp;€ pour lancer ton portfolio</h2>
+        <p>Je crée ton site gratuitement. L’abonnement couvre l’hébergement, ton nom de domaine et les mises à jour.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Étudiant</h3>
+          <p class="plan-price"><span class="amount">9&nbsp;€</span> par mois</p>
+          <p class="plan-setup">Création offerte</p>
+          <ul>
+            <li>Portfolio sur une page</li>
+            <li>Nom de domaine inclus (ton-nom.fr)</li>
+            <li>Hébergement et sécurité</li>
+            <li>Espace admin pour ajouter tes projets toi-même</li>
+            <li>1 modification faite par moi chaque mois</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-plan="Étudiant">Choisir Étudiant</a>
+        </article>
+
+        <article class="plan plan-featured">
+          <h3>Artiste</h3>
+          <p class="plan-price"><span class="amount">19&nbsp;€</span> par mois</p>
+          <p class="plan-setup">Création offerte</p>
+          <ul>
+            <li>Plusieurs pages et galeries</li>
+            <li>Nom de domaine inclus</li>
+            <li>Hébergement et sécurité</li>
+            <li>Espace admin pour ajouter tes œuvres, modifier tes textes et tes dates</li>
+            <li>Page expos, dates ou boutique</li>
+            <li>Les modifications plus lourdes, je m’en charge</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" data-plan="Artiste">Choisir Artiste</a>
+        </article>
+
+        <article class="plan">
+          <h3>Sans abonnement</h3>
+          <p class="plan-price"><span class="amount">490&nbsp;€</span> une fois</p>
+          <p class="plan-setup">Le site est à toi</p>
+          <ul>
+            <li>Portfolio livré clé en main</li>
+            <li>Mise en ligne incluse</li>
+            <li>Tu gères ensuite ton hébergement</li>
+            <li>Modifications sur devis</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-plan="Sans abonnement">Choisir cette formule</a>
+        </article>
+      </div>
+      <p class="plans-note">Abonnements avec engagement de 12 mois, puis résiliables à tout moment.</p>
+    </section>
+
+    <!-- Étapes -->
+    <section class="section" aria-labelledby="steps-title">
+      <div class="section-head">
+        <h2 id="steps-title">Comment ça se passe</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>On discute</h3>
+          <p>Tu me parles de toi, de ton travail et de ce que tu veux montrer. Un appel ou quelques messages suffisent.</p>
+        </li>
+        <li>
+          <h3>Tu m’envoies tes contenus</h3>
+          <p>Tes images, quelques lignes sur toi, tes liens. Je t’aide à choisir et à écrire si besoin.</p>
+        </li>
+        <li>
+          <h3>Je crée ton site</h3>
+          <p>Je te montre une première version en moins de deux semaines. On ajuste ensemble jusqu’à ce qu’elle te plaise.</p>
+        </li>
+        <li>
+          <h3>Ton portfolio est en ligne</h3>
+          <p>Il est accessible à ton adresse. Je te donne ton accès admin et te montre comment ajouter tes projets. Je m’occupe de l’hébergement, toi tu le partages.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="questions" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions fréquentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Pourquoi la création est-elle gratuite&nbsp;?</summary>
+          <p>Parce qu’un étudiant ou un artiste qui démarre n’a pas 1&nbsp;000&nbsp;€ à sortir d’un coup. Je préfère un petit montant chaque mois, et je reste là pour faire vivre ton site.</p>
+        </details>
+        <details>
+          <summary>Qu’est-ce qui est compris dans l’abonnement&nbsp;?</summary>
+          <p>L’hébergement, ton nom de domaine, la sécurité, ton espace admin, et les modifications que je fais pour toi selon ta formule.</p>
+        </details>
+        <details>
+          <summary>Et si je veux arrêter&nbsp;?</summary>
+          <p>Après les 12 premiers mois, tu peux arrêter quand tu veux. Si tu souhaites garder ton site, je te transmets tous les fichiers pour un forfait de récupération.</p>
+        </details>
+        <details>
+          <summary>Je n’ai pas encore beaucoup de projets, c’est grave&nbsp;?</summary>
+          <p>Pas du tout. On commence avec ce que tu as, même trois projets bien présentés. Ton portfolio grandit avec toi.</p>
+        </details>
+        <details>
+          <summary>Est-ce que je pourrai le modifier moi-même&nbsp;?</summary>
+          <p>Oui. Avec un abonnement, tu as ton propre espace admin&nbsp;: tu te connectes, tu ajoutes une œuvre ou un projet, tu changes un texte, et c’est en ligne. Pas besoin de savoir coder. Pour les changements plus importants (nouvelle page, nouvelle mise en page), tu m’écris et je m’en occupe.</p>
+        </details>
+        <details>
+          <summary>Et si je casse quelque chose&nbsp;?</summary>
+          <p>Ton espace admin ne te laisse modifier que tes contenus&nbsp;: textes, images, projets. La mise en page reste protégée, et je garde une sauvegarde de ton site.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <h2 id="contact-title">Parle-moi de ton projet</h2>
+        <p>Dis-moi qui tu es et ce que tu fais. Je te réponds sous 48&nbsp;heures avec une proposition.</p>
+        <p class="contact-direct">Ou écris-moi directement&nbsp;: <a href="mailto:hugopayen.hc@gmail.com">hugopayen.hc@gmail.com</a></p>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Ton prénom et nom</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Ton email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="plan">Formule qui t’intéresse</label>
+          <select id="plan" name="plan">
+            <option>Je ne sais pas encore</option>
+            <option>Étudiant</option>
+            <option>Artiste</option>
+            <option>Sans abonnement</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Ton travail en quelques lignes</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Ex. : je suis en 3e année de graphisme et je cherche un stage…"></textarea>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><span class="logo">Cimaise</span> Portfolios en ligne pour étudiants et artistes.</p>
+    <p><a href="mailto:hugopayen.hc@gmail.com">hugopayen.hc@gmail.com</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
