@@ -250,7 +250,9 @@
         <p class="contact-direct">Ou écris-moi directement&nbsp;: <a href="mailto:hugopayen.hc@gmail.com">hugopayen.hc@gmail.com</a></p>
       </div>
 
-      <form class="contact-form" id="contact-form" novalidate>
+      <form class="contact-form" id="contact-form" name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <p class="visually-hidden" aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field">
           <label for="name">Ton prénom et nom</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
@@ -273,6 +275,7 @@
           <textarea id="message" name="message" rows="5" required placeholder="Ex. : je suis en 3e année de graphisme et je cherche un stage…"></textarea>
         </div>
         <p class="form-error" id="form-error" role="alert" hidden></p>
+        <p class="form-success" id="form-success" role="status" hidden></p>
         <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
         <p class="form-note">Tes infos servent uniquement à te répondre. <a href="mentions-legales.html#donnees">En savoir plus</a></p>
       </form>

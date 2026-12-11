@@ -1,6 +1,3 @@
-// Adresse qui reçoit les demandes : à remplacer par la tienne.
-const CONTACT_EMAIL = "hugopayen.hc@gmail.com";
-
 // Les boutons des formules pré-remplissent le formulaire.
 document.querySelectorAll("[data-plan]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -8,17 +5,20 @@ document.querySelectorAll("[data-plan]").forEach((button) => {
   });
 });
 
-// Le formulaire ouvre la messagerie du visiteur avec la demande déjà rédigée.
+// Le formulaire est envoyé à Netlify Forms : les demandes arrivent dans
+// le tableau de bord Netlify et par email, sans rien installer chez le visiteur.
+const CONTACT_EMAIL = "hugopayen.hc@gmail.com";
 const form = document.getElementById("contact-form");
 const errorBox = document.getElementById("form-error");
+const successBox = document.getElementById("form-success");
+const submitButton = form.querySelector("button[type=submit]");
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const name = form.elements.name.value.trim();
   const email = form.elements.email.value.trim();
   const message = form.elements.message.value.trim();
-  const plan = form.elements.plan.value;
 
   const missing = [];
   if (!name) missing.push("ton nom");
@@ -32,8 +32,30 @@ form.addEventListener("submit", (event) => {
   }
   errorBox.hidden = true;
 
-  const subject = `Demande de portfolio : ${name}`;
-  const body = `Nom : ${name}\nEmail : ${email}\nFormule : ${plan}\n\n${message}`;
-  window.location.href =
-    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  submitButton.disabled = true;
+  submitButton.textContent = "Envoi en cours…";
+
+  try {
+    const response = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString(),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    form.reset();
+    successBox.textContent = `Merci ${name.split(" ")[0]}, ta demande est bien envoyée. Je te réponds sous 48 heures à ${email}.`;
+    successBox.hidden = false;
+    submitButton.textContent = "Demande envoyée";
+  } catch {
+    errorBox.textContent = "";
+    errorBox.append(
+      "L’envoi n’a pas fonctionné. Réessaie dans un instant, ou écris-moi directement à ",
+      Object.assign(document.createElement("a"), { href: `mailto:${CONTACT_EMAIL}`, textContent: CONTACT_EMAIL }),
+      "."
+    );
+    errorBox.hidden = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "Envoyer ma demande";
+  }
 });
